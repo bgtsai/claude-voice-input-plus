@@ -80,7 +80,7 @@ UIError(ex) {
     return detail
 }
 RetryDark(*) {
-    if MsgBox(UiText("捨棄尚未儲存的修改並重試深色介面？","Discard unsaved changes and retry the dark interface?"),"Claude Voice Plus","OKCancel")!="OK"
+    if MsgBox(UiText("捨棄尚未儲存的修改並重試深色介面？","Discard unsaved changes and retry the dark interface?"),"Claude Voice Input Plus","OKCancel")!="OK"
         return
     ClosePanel()
     SetTimer(OptionsPanel,-1)
@@ -161,7 +161,7 @@ class SettingsHost {
                 throw Error("Loader")
         }
         this.stage := "window"
-        this.win := Gui("-Caption +Border -DPIScale","Claude Voice Plus 5.1.2")
+        this.win := Gui("-Caption +Border -DPIScale","Claude Voice Input Plus 5.2.0")
         this.win.OnEvent("Escape",CloseModern)
         this.win.BackColor := "191A1D"
         this.win.OnEvent("Close",CloseModern)

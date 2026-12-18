@@ -1,14 +1,18 @@
 <p align="right"><b>English</b>　·　<a href="README.zh-TW.md">切換至繁體中文</a></p>
 
-<p align="center"><img src="docs/tray.gif" width="72" alt="Animated tray icon"></p>
-<h1 align="center">Claude Voice Plus</h1>
+<p align="center"><img src="docs/tray.gif" width="80" height="80" alt="Animated tray icon"></p>
+<h1 align="center">Claude Voice Input Plus</h1>
 <p align="center">See when Claude is listening. Keep track of time. Paste a transcript when it lands on the clipboard.</p>
-<p align="center"><b>Windows x64　 ·　 v5.1.2　 ·　 Unofficial companion</b></p>
+<p align="center"><b>Windows x64　 ·　 v5.2.0　 ·　 Unofficial companion</b></p>
+
+<p align="center"><a href="https://github.com/bgtsai/claude-voice-input-plus/releases/latest"><b>Download for Windows x64</b></a></p>
 
 > **Requires [Claude Desktop for Windows](https://claude.com/download) with Dictate anywhere turned on.** Claude handles speech recognition. The web app alone cannot drive this tool.
 
+MIT covers original code only. [See sound and mascot rights](NOTICE.txt).
+
 | While you dictate | What happens |
-| --- | --- |
+| :--- | :--- |
 | Claude starts listening | The tray icon jumps. An optional flip clock counts down from 20 seconds by default. |
 | You pass the target | Moving stripes appear and the clock counts up. It cannot stop recording or limit charges. |
 | Claude finishes | If Claude supplies new clipboard text, the helper can paste once. Without new text it sends no paste command. |
@@ -26,9 +30,9 @@
 
 **Test Claude by itself.** Click in a blank Notepad document, hold Right Ctrl, say a short phrase and release. Look for the text in the document or on the clipboard. If neither appears, check Claude's settings, account availability and microphone access before continuing.
 
-## 2 · Match the key in Claude Voice Plus
+## 2 · Match the key in Claude Voice Input Plus
 
-1. Extract the Windows x64 package to a permanent folder and open `ClaudeVoicePlus.exe`. The executable is unsigned. It includes AutoHotkey.
+1. Download the Windows x64 ZIP from the release assets and extract it to a permanent folder and open `ClaudeVoiceInputPlus.exe`. The executable is unsigned. It includes AutoHotkey.
 2. Double-click the orange tray icon. Select **Voice input → Trigger key** and match the key you set in Claude. Choose **Save**.
 3. Try another phrase without moving the cursor. If text appears twice, change **Paste mode** to **Notify only** or **Off**. Avoid password fields.
 
@@ -48,18 +52,30 @@
 
 *These previews use the app's settings page rendered in a browser. The dark interface requires Microsoft Edge WebView2 Runtime.*
 
+## Code license and asset rights
+
+**The [MIT License](LICENSE) covers the project's original code only.** It does not cover the sound effects, mascot artwork or animations described below, including copies embedded in the executable, settings page, screenshots and documentation. Third-party components retain [their own licenses](THIRD_PARTY.md).
+
+- **Voice input sounds.** We imitated the start and end cues on the Claude website. We studied their pitch, rhythm and decay, then [synthesized](build/synthesize.py) `cue_start.wav` and `cue_end.wav` from scratch without sampling, splicing or editing the original recordings. The script is MIT-licensed. Its rendered audio is excluded.
+- **Mascot artwork and animation.** We adapted the Claude mascot into pixel art and created the jumping animation used in the app icon, system tray, startup notification and documentation. The code that displays the mascot is MIT-licensed. The character design, artwork and animated poses are excluded.
+
+> **Before using or sharing these assets**  
+> Redrawing a character or synthesizing a similar sound may still involve copyright, trademark or other rights held by Anthropic or others. This independent project has no affiliation with or endorsement from Anthropic. We grant no rights to third-party names, trademarks or protected material. Anyone using, modifying, publishing, redistributing or commercializing the assets, including the project publisher, must assess their own use under applicable law and obtain any required permissions. This notice does not itself provide permission or guarantee that a particular use is lawful.
+
+See the [asset inventory](NOTICE.txt) and [Anthropic’s trademark guidelines](https://www.anthropic.com/legal).
+
 ## If the window looks different
 
 | Symptom | What to check |
-| --- | --- |
+| :--- | :--- |
 | A white window with tabs | This is **Classic settings**. It shares the same preferences. Under **Clock**, clear **Show clock** and save to hide the timer. |
 | The dark interface fails to open | Save any edits. Check the [WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/). If missing, install the Evergreen Runtime. Reopen the helper and use **Settings**. |
-| W510 | Press **Ctrl + Alt + F9** after the failure. Note the WebView2 version, stage and error. With logging enabled, check the newest W510 report under `%LOCALAPPDATA%\ClaudeVoicePlus\Diagnostics`. |
+| W510 | Press **Ctrl + Alt + F9** after the failure. Note the WebView2 version, stage and error. With logging enabled, check the newest W510 report under `%LOCALAPPDATA%\ClaudeVoiceInputPlus\Diagnostics`. |
 | Unexpected paste destination | Check focus with **Ctrl + Alt + F8**. Keep the same field active or use **Notify only**. |
 
-Settings and reports stay under `%LOCALAPPDATA%\ClaudeVoicePlus`. The helper's logs omit speech and clipboard contents but may contain app names and timing. Review before sharing. Claude's own data handling is separate.
+Settings and reports stay under `%LOCALAPPDATA%\ClaudeVoiceInputPlus`. The helper's logs omit speech and clipboard contents but may contain app names and timing. Review before sharing. Claude's own data handling is separate.
 
-**From source** · Install AutoHotkey v2.0.2 or newer, keep all folders together and run only `ClaudeVoicePlus.ahk`. Do not run the EXE at the same time.
+**From source** · Install AutoHotkey v2.0.2 or newer, keep all folders together and run only `ClaudeVoiceInputPlus.ahk`. Do not run the EXE at the same time.
 
 [User guide](README-English.txt) · [Build instructions](BUILD.md) · [Third-party components](THIRD_PARTY.md)
 

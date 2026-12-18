@@ -1,14 +1,18 @@
 <p align="right"><a href="README.md">Switch to English</a>　·　<b>繁體中文</b></p>
 
-<p align="center"><img src="docs/tray.gif" width="72" alt="系統匣的小克跳跳動畫"></p>
-<h1 align="center">Claude Voice Plus</h1>
+<p align="center"><img src="docs/tray.gif" width="80" height="80" alt="系統匣的小克跳跳動畫"></p>
+<h1 align="center">Claude Voice Input Plus</h1>
 <p align="center">小克跳起來，就知道 Claude 正在收音。翻頁鐘提醒你說了多久，文字留在剪貼簿時還能幫你貼上。</p>
-<p align="center"><b>Windows 64 位元　 ·　 v5.1.2　 ·　 非官方語音輸入輔助工具</b></p>
+<p align="center"><b>Windows 64 位元　 ·　 v5.2.0　 ·　 非官方語音輸入輔助工具</b></p>
+
+<p align="center"><a href="https://github.com/bgtsai/claude-voice-input-plus/releases/latest"><b>下載 Windows 64 位元版</b></a></p>
 
 > **使用前請先安裝 [Windows 版 Claude 桌面應用程式](https://claude.com/download)，並開啟「隨處聽寫」。** 語音辨識由 Claude 桌面版負責。只開網頁版無法啟動本工具的收音偵測。
 
+MIT 僅適用於自寫程式碼。[音效與小克圖像的權利說明](NOTICE.txt)
+
 | 使用時機 | 你會看到什麼 |
-| --- | --- |
+| :--- | :--- |
 | Claude 開始收音 | 系統匣的小克開始跳動。翻頁鐘預設從 20 秒倒數，也可以關閉。 |
 | 說話時間超過設定值 | 背景出現流動斜紋，開始往上計時。計時只供提醒，無法停止錄音或限制費用。 |
 | Claude 處理完畢 | 偵測到 Claude 放入剪貼簿的新文字時，可自動補貼一次。沒有新文字就不會送出貼上指令。 |
@@ -35,7 +39,7 @@
 
 ## 2 · 讓兩邊的按鍵一致
 
-1. 將 Windows 64 位元壓縮檔解壓縮到固定資料夾，開啟 `ClaudeVoicePlus.exe`。執行檔未加上數位簽章，已內含 AutoHotkey。
+1. 在發行頁面下方的 Assets 下載 Windows-x64.zip 結尾的檔案，將它解壓縮到固定資料夾，開啟 `ClaudeVoiceInputPlus.exe`。執行檔未加上數位簽章，已內含 AutoHotkey。
 2. 雙擊系統匣的橘色小克，進入「語音輸入 → 監聽按鍵」，選擇與 Claude 相同的按鍵，按「儲存設定」。
 3. 再說一句話，等待文字出現前讓游標留在原處。若文字出現兩次，請將「文字補貼」改為「僅提醒」或「關閉」。請避開密碼欄位。
 
@@ -55,18 +59,30 @@
 
 *以上兩張輔助工具畫面是用瀏覽器載入實際設定頁的預覽。深色介面需要 Microsoft Edge WebView2 執行階段。*
 
+## 程式碼授權與素材權利
+
+**[MIT 授權](LICENSE) 僅適用於本專案自行撰寫的程式碼。** 下列音效、角色圖像及動畫均不在 MIT 授權範圍內，包括執行檔、設定頁、截圖與說明文件中內嵌的版本。[第三方元件](THIRD_PARTY.md) 各自適用其授權條款。
+
+- **語音輸入提示音**　我們模仿 Claude 網站語音輸入的開始及結束提示音，參考其音高、節奏與衰減特性，使用[合成程式](build/synthesize.py) 從零產生 `cue_start.wav` 和 `cue_end.wav`。合成過程沒有取樣、剪接或修改原始錄音。合成程式碼適用 MIT 授權，產生的音效不在授權範圍內。
+- **小克圖像與動畫**　我們以 Claude 吉祥物為原型，重新繪製小克的像素圖像並設計跳躍動畫，用於程式圖示、系統匣、啟動通知及說明文件。顯示動畫的程式碼適用 MIT 授權，角色造型、圖像及各格動畫中的姿勢不在授權範圍內。
+
+> **使用或散布素材前請留意**  
+> 即使自行重繪或重新合成，仍可能涉及 Anthropic 或其他權利人的著作權、商標權或其他權利。本專案由第三方獨立開發，與 Anthropic 無隸屬關係，亦未獲官方背書。專案作者無權授予他人對第三方名稱、商標或受保護內容的使用權。任何人（包括本專案發布者）在使用、修改、公開發布、再散布或商業利用這些素材前，均應依實際用途及適用法律自行評估，並在必要時取得授權。本聲明無法取代授權，也不保證特定用途合法。
+
+詳見[素材清單](NOTICE.txt)及 [Anthropic 商標使用指引](https://www.anthropic.com/legal)。
+
 ## 我的介面為什麼不一樣？
 
 | 遇到的情況 | 處理方式 |
-| --- | --- |
+| :--- | :--- |
 | 白底、上方有分頁 | 這是「傳統設定（備援）」，與深色介面共用設定。進入「翻頁鐘」，取消勾選「顯示翻頁鐘」並儲存。 |
 | 深色介面載入失敗 | 先儲存修改，檢查 [微軟 WebView2 執行階段](https://developer.microsoft.com/zh-tw/microsoft-edge/webview2/)。若缺少，請安裝 Evergreen 版本，再重新啟動本工具，選「開啟設定」。 |
-| 出現 W510 | 失敗後按 **Ctrl + Alt + F9**，查看 WebView2 版本、失敗階段和錯誤碼。若已開啟記錄，可在 `%LOCALAPPDATA%\ClaudeVoicePlus\Diagnostics` 找到最新的 W510 報告。 |
+| 出現 W510 | 失敗後按 **Ctrl + Alt + F9**，查看 WebView2 版本、失敗階段和錯誤碼。若已開啟記錄，可在 `%LOCALAPPDATA%\ClaudeVoiceInputPlus\Diagnostics` 找到最新的 W510 報告。 |
 | 文字貼錯地方 | 按 **Ctrl + Alt + F8** 檢查焦點。等待期間請保持原輸入欄位，或改用「僅提醒」。 |
 
-設定與報告存放於 `%LOCALAPPDATA%\ClaudeVoicePlus`。本工具的記錄不含錄音或剪貼簿文字，可能包含應用程式名稱及時間資訊，分享前請先檢查。Claude 本身的資料處理依其服務設定而定。
+設定與報告存放於 `%LOCALAPPDATA%\ClaudeVoiceInputPlus`。本工具的記錄不含錄音或剪貼簿文字，可能包含應用程式名稱及時間資訊，分享前請先檢查。Claude 本身的資料處理依其服務設定而定。
 
-**使用原始碼執行**時，請安裝 AutoHotkey v2.0.2 以上版本，保留所有資料夾，僅執行 `ClaudeVoicePlus.ahk`。請勿同時開啟執行檔版。
+**使用原始碼執行**時，請安裝 AutoHotkey v2.0.2 以上版本，保留所有資料夾，僅執行 `ClaudeVoiceInputPlus.ahk`。請勿同時開啟執行檔版。
 
 [繁體中文使用說明](使用說明.txt) · [建置說明](BUILD.md) · [第三方元件（英文）](THIRD_PARTY.md)
 

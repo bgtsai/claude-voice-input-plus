@@ -10,7 +10,13 @@ Use Ahk2Exe with an AutoHotkey v2 x64 EXE base, or use the Node.js packaging com
 ```powershell
 cd build
 npm ci --ignore-scripts
-node package.mjs "C:\AutoHotkey\v2\AutoHotkey64.exe" "..\ClaudeVoicePlus.exe"
+node package.mjs "C:\AutoHotkey\v2\AutoHotkey64.exe" "..\ClaudeVoiceInputPlus.exe"
 ```
 
 封裝工具會檢查基底 SHA-256。請參閱 [第三方元件](THIRD_PARTY.md)。
+
+## Audio · 提示音
+
+Run `python build/synthesize.py` from the repository root to generate both PCM sounds from oscillators. No audio files are read. Then run `python build/refresh_assets.py` before packaging.
+
+在專案根目錄執行 `python build/synthesize.py`，即可從零合成收音開始及結束音效。程式不會讀取音訊檔案。封裝前執行 `python build/refresh_assets.py`。

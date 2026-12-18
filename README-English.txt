@@ -1,23 +1,35 @@
-﻿Claude Voice Plus 5.1.2 | Windows 10/11 | AutoHotkey v2.0.2+ for source only
+﻿Claude Voice Input Plus 5.2.0 | Windows 10/11 | AutoHotkey v2.0.2+ for source only
+
+Code license and asset rights
+
+The MIT License (LICENSE) covers the project's original code only. It does not cover the sound effects, mascot artwork or animations described below, including copies embedded in the executable, settings page, screenshots and documentation. Third-party components retain their own licenses (THIRD_PARTY.md).
+
+- Voice input sounds. We imitated the start and end cues on the Claude website. We studied their pitch, rhythm and decay, then synthesized (build/synthesize.py) cue_start.wav and cue_end.wav from scratch without sampling, splicing or editing the original recordings. The script is MIT-licensed. Its rendered audio is excluded.
+- Mascot artwork and animation. We adapted the Claude mascot into pixel art and created the jumping animation used in the app icon, system tray, startup notification and documentation. The code that displays the mascot is MIT-licensed. The character design, artwork and animated poses are excluded.
+
+Before using or sharing these assets  
+Redrawing a character or synthesizing a similar sound may still involve copyright, trademark or other rights held by Anthropic or others. This independent project has no affiliation with or endorsement from Anthropic. We grant no rights to third-party names, trademarks or protected material. Anyone using, modifying, publishing, redistributing or commercializing the assets, including the project publisher, must assess their own use under applicable law and obtain any required permissions. This notice does not itself provide permission or guarantee that a particular use is lawful.
+
+See the asset inventory (NOTICE.txt) and Anthropic’s trademark guidelines (https://www.anthropic.com/legal).
 
 Requires Claude Desktop for Windows. Install from https://claude.com/download and sign in.
 Settings → Desktop app → Quick write → Dictate anywhere. Match the Dictate key in both apps.
 To hide the timer, switch off Show flip clock under Flip clock and save.
 W510 indicates fallback. Use Ctrl + Alt + F9 to check the WebView2 version and stage. Save changes before retrying the dark UI.
 
-Keep Claude Desktop running. Run only one copy of Claude Voice Plus.
-Extract the Windows x64 ZIP to a permanent folder and run ClaudeVoicePlus.exe. AutoHotkey is included.
-Settings and diagnostic data are stored in %LOCALAPPDATA%\ClaudeVoicePlus.
+Keep Claude Desktop running. Run only one copy of Claude Voice Input Plus.
+Extract the Windows x64 ZIP to a permanent folder and run ClaudeVoiceInputPlus.exe. AutoHotkey is included.
+Settings and diagnostic data are stored in %LOCALAPPDATA%\ClaudeVoiceInputPlus.
 Right-click the tray icon and select Position clock. Drag and release to save. Esc cancels.
 General controls optional launch at Windows sign-in (off by default), delay and notification.
 If you move the executable, run it once from its new location to refresh the sign-in shortcut.
 
 To run from source, install AutoHotkey v2.0.2 or later and extract the full source archive.
-Keep the folder structure intact and run only ClaudeVoicePlus.ahk.
+Keep the folder structure intact and run only ClaudeVoiceInputPlus.ahk.
 
 The dark panel uses Microsoft Edge WebView2 Runtime.
 The x86 and x64 loaders from Microsoft.Web.WebView2 1.0.2903.40 are included with their
-license. The runtime itself is not bundled. Data: %LOCALAPPDATA%\ClaudeVoicePlus\WebView2.
+license. The runtime itself is not bundled. Data: %LOCALAPPDATA%\ClaudeVoiceInputPlus\WebView2.
 If startup fails, classic settings open instead. You can also select Classic settings
 from the tray menu. Both panels share Settings.ini. Do not run the HTML file separately.
 Select Save to apply changes. Cancel, Esc or the close button discards unsaved edits.

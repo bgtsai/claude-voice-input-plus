@@ -1,12 +1,12 @@
 ﻿; Files used by the compiled edition. Launch from source uses the originals.
 DeployAssets(dst) {
-    if !FileExist(dst "\ClaudeVoicePlus.ico") || FileGetSize(dst "\ClaudeVoicePlus.ico")!=103016
-        FileInstall("ClaudeVoicePlus.ico",dst "\ClaudeVoicePlus.ico",1)
+    if !FileExist(dst "\ClaudeVoiceInputPlus.ico") || FileGetSize(dst "\ClaudeVoiceInputPlus.ico")!=103016
+        FileInstall("ClaudeVoiceInputPlus.ico",dst "\ClaudeVoiceInputPlus.ico",1)
     if !FileExist(dst "\Digits.bmp") || FileGetSize(dst "\Digits.bmp")!=5068854
         FileInstall("Digits.bmp",dst "\Digits.bmp",1)
     if !FileExist(dst "\DigitsHeavy.bmp") || FileGetSize(dst "\DigitsHeavy.bmp")!=5068854
         FileInstall("DigitsHeavy.bmp",dst "\DigitsHeavy.bmp",1)
-    if !FileExist(dst "\Guard.ahk") || FileGetSize(dst "\Guard.ahk")!=1041
+    if !FileExist(dst "\Guard.ahk") || FileGetSize(dst "\Guard.ahk")!=1081
         FileInstall("Guard.ahk",dst "\Guard.ahk",1)
     if !FileExist(dst "\Icons\Idle.ico") || FileGetSize(dst "\Icons\Idle.ico")!=1150
         FileInstall("Icons\Idle.ico",dst "\Icons\Idle.ico",1)
@@ -34,7 +34,7 @@ DeployAssets(dst) {
         FileInstall("Icons\Jump9.ico",dst "\Icons\Jump9.ico",1)
     if !FileExist(dst "\Licenses\AutoHotkey.txt") || FileGetSize(dst "\Licenses\AutoHotkey.txt")!=18120
         FileInstall("Licenses\AutoHotkey.txt",dst "\Licenses\AutoHotkey.txt",1)
-    if !FileExist(dst "\UI\Settings.html") || FileGetSize(dst "\UI\Settings.html")!=398220
+    if !FileExist(dst "\UI\Settings.html") || FileGetSize(dst "\UI\Settings.html")!=398250
         FileInstall("UI\Settings.html",dst "\UI\Settings.html",1)
     if !FileExist(dst "\UI\WebView2-LICENSE.txt") || FileGetSize(dst "\UI\WebView2-LICENSE.txt")!=1487
         FileInstall("UI\WebView2-LICENSE.txt",dst "\UI\WebView2-LICENSE.txt",1)
@@ -42,8 +42,8 @@ DeployAssets(dst) {
         FileInstall("UI\x64\WebView2Loader.dll",dst "\UI\x64\WebView2Loader.dll",1)
     if !FileExist(dst "\UI\x86\WebView2Loader.dll") || FileGetSize(dst "\UI\x86\WebView2Loader.dll")!=116288
         FileInstall("UI\x86\WebView2Loader.dll",dst "\UI\x86\WebView2Loader.dll",1)
-    if !FileExist(dst "\cue_end.wav") || FileGetSize(dst "\cue_end.wav")!=85342
+    if !FileExist(dst "\cue_end.wav") || FileGetSize(dst "\cue_end.wav")!=27034
         FileInstall("cue_end.wav",dst "\cue_end.wav",1)
-    if !FileExist(dst "\cue_start.wav") || FileGetSize(dst "\cue_start.wav")!=53086
+    if !FileExist(dst "\cue_start.wav") || FileGetSize(dst "\cue_start.wav")!=29856
         FileInstall("cue_start.wav",dst "\cue_start.wav",1)
 }

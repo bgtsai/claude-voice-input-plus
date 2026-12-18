@@ -1,9 +1,9 @@
 ﻿Header() {
     global cfg
-    return "Claude Voice Plus 5.1.2 | " A_OSVersion " | AHK " A_AhkVersion " | " A_PtrSize*8 " bit | DPI " A_ScreenDPI " | monitors " MonitorGetCount() " | trigger " cfg["Trigger"] " paste " cfg["PasteMode"] " wait " cfg["Wait"] " confirm " cfg["Confirm"] " log " cfg["LogMode"] "`r`n"
+    return "Claude Voice Input Plus 5.2.0 | " A_OSVersion " | AHK " A_AhkVersion " | " A_PtrSize*8 " bit | DPI " A_ScreenDPI " | monitors " MonitorGetCount() " | trigger " cfg["Trigger"] " paste " cfg["PasteMode"] " wait " cfg["Wait"] " confirm " cfg["Confirm"] " log " cfg["LogMode"] "`r`n"
 }
 Folder(name) => UserRoot() "\" name
-Daily() => Folder("Logs") "\CVP-" SubStr(A_Now,1,8) ".txt"
+Daily() => Folder("Logs") "\CVIP-" SubStr(A_Now,1,8) ".txt"
 JournalFail() {
     global logBroken
     if logBroken
@@ -20,7 +20,7 @@ InitJournal() {
         DirCreate(Folder("Logs"))
         DirCreate(Folder("Diagnostics"))
         if cfg["LogMode"]=3 {
-            marker := Folder("Logs") "\CVP-open.tmp"
+            marker := Folder("Logs") "\CVIP-open.tmp"
             if FileExist(marker) {
                 FileDelete(marker)
                 Warn("W502",UiText("上次任務未正常結束，已重設監聽。", "Last session ended unexpectedly. Monitoring reset."))
@@ -64,7 +64,7 @@ MarkRun() {
     global job,cfg,logBroken
     job.marked := true
     if cfg["LogMode"]=3 && !logBroken {
-        try FileAppend(job.id,Folder("Logs") "\CVP-open.tmp","UTF-8")
+        try FileAppend(job.id,Folder("Logs") "\CVIP-open.tmp","UTF-8")
         catch
             JournalFail()
     }
@@ -75,7 +75,7 @@ CloseRun(j) {
         return
     lastRun := Snapshot(j.id)
     if cfg["LogMode"]=3 && !logBroken {
-        try FileDelete(Folder("Logs") "\CVP-open.tmp")
+        try FileDelete(Folder("Logs") "\CVIP-open.tmp")
     }
 }
 Warn(code,msg,detail:="") {
@@ -88,7 +88,7 @@ Warn(code,msg,detail:="") {
     }
     if cfg["LogMode"]!=1 && !logBroken {
         try {
-            path := Folder("Diagnostics") "\CVP-" A_Now "-" NowMs() "-" code ".txt"
+            path := Folder("Diagnostics") "\CVIP-" A_Now "-" NowMs() "-" code ".txt"
             FileAppend(Snapshot(),path,"UTF-8")
             latestError := path
             pending.Push({path:path,untilMs:NowMs()+10000})
@@ -96,7 +96,7 @@ Warn(code,msg,detail:="") {
             JournalFail()
         }
     }
-    Notify(code "   Claude Voice Plus",msg,true)
+    Notify(code "   Claude Voice Input Plus",msg,true)
 }
 FlushErrors(force:=false) {
     global pending,cfg,logBroken
@@ -117,8 +117,8 @@ Prune() {
     items := ""
     for d in ["Logs","Diagnostics"] {
         days := cfg[d="Logs" ? "Days" : "ErrorDays"]
-        Loop Files Folder(d) "\CVP-*.txt","F" {
-            if !RegExMatch(A_LoopFileName,"^CVP-\d{8}(?:\d{6}-\d+-(?:[WE]\d+|session))?[.]txt$")
+        Loop Files Folder(d) "\CVIP-*.txt","F" {
+            if !RegExMatch(A_LoopFileName,"^CVIP-\d{8}(?:\d{6}-\d+-(?:[WE]\d+|session))?[.]txt$")
                 continue
             if DateDiff(A_Now,A_LoopFileTimeModified,"Days")>=days {
                 FileDelete(A_LoopFileFullPath)
@@ -166,7 +166,7 @@ ExportReport(which) {
         path := latestError
         if !FileExist(path) {
             best := 0
-            Loop Files Folder("Diagnostics") "\CVP-*.txt","F" {
+            Loop Files Folder("Diagnostics") "\CVIP-*.txt","F" {
                 if RegExMatch(A_LoopFileName,"-[WE]\d+[.]txt$") && A_LoopFileTimeModified>best {
                     path := A_LoopFileFullPath
                     best := A_LoopFileTimeModified
@@ -182,7 +182,7 @@ ExportReport(which) {
             MsgBox(UiText("目前沒有可匯出的已完成錄音。", "No completed session to export."))
             return
         }
-        path := Folder("Diagnostics") "\CVP-" A_Now "-" NowMs() "-session.txt"
+        path := Folder("Diagnostics") "\CVIP-" A_Now "-" NowMs() "-session.txt"
         FileAppend(lastRun,path,"UTF-8")
     }
     Run('explorer.exe /select,"' path '"')

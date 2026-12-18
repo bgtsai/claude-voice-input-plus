@@ -24,7 +24,7 @@ SetGuard() {
     if !cfg["Guard"]
         return
     pid := DllCall("GetCurrentProcessId")
-    name := "Local\ClaudeVoicePlus_" pid "_" NowMs()
+    name := "Local\ClaudeVoiceInputPlus_" pid "_" NowMs()
     guardEvent := DllCall("CreateEventW","Ptr",0,"Int",1,"Int",0,"WStr",name,"Ptr")
     try {
         if !guardEvent || !FileExist(AssetRoot() "\Guard.ahk")
@@ -32,7 +32,7 @@ SetGuard() {
         runner := A_IsCompiled ? '"' A_ScriptFullPath '" /script ' : '"' A_AhkPath '" '
         Run(runner '"' AssetRoot() '\Guard.ahk" ' pid ' ' name ' ' cfg["LogMode"] ' ' (traditionalUI ? 1 : 0) ' ' (A_IsCompiled ? 1 : 0))
     } catch {
-        Warn("W503",UiText("未能啟動獨立監看程式。主程式仍會運作。", "Recovery helper unavailable. Claude Voice Plus is still running."))
+        Warn("W503",UiText("未能啟動獨立監看程式。主程式仍會運作。", "Recovery helper unavailable. Claude Voice Input Plus is still running."))
     }
 }
 MakeMenu() {
@@ -50,7 +50,7 @@ MakeMenu() {
     m.Add(UiText("焦點測試    Ctrl＋Alt＋F8", "Check focus    Ctrl+Alt+F8"),(*)=>FocusTest())
     m.Add()
     m.Add(UiText("預覽小克跳跳","Preview jump"),DemoJump)
-    m.Add(UiText("預覽提示框", "Preview notification"),(*)=>Notify("Claude Voice Plus 5.1.2",UiText("這是提示框預覽，按右上角的圓形 × 即可關閉。", "Select the round × button to dismiss this preview.")))
+    m.Add(UiText("預覽提示框", "Preview notification"),(*)=>Notify("Claude Voice Input Plus 5.2.0",UiText("這是提示框預覽，按右上角的圓形 × 即可關閉。", "Select the round × button to dismiss this preview.")))
     m.Add(UiText("預覽翻頁鐘", "Preview clock"),(*)=>Preview())
     m.Add(UiText("試聽開始音效", "Play start sound"),(*)=>PlayCue("start",true))
     m.Add(UiText("試聽結束音效", "Play end sound"),(*)=>PlayCue("end",true))
@@ -61,17 +61,17 @@ MakeMenu() {
     m.Add()
     m.Add(UiText("重新啟動", "Restart"),(*)=>Reload())
     m.Add(UiText("結束", "Exit"),(*)=>ExitApp())
-    A_IconTip := UiText("Claude Voice Plus 5.1.2  •  監聽中", "Claude Voice Plus 5.1.2  •  Monitoring")
+    A_IconTip := UiText("Claude Voice Input Plus 5.2.0  •  監聽中", "Claude Voice Input Plus 5.2.0  •  Monitoring")
 }
 TogglePause(*) {
     global paused
     paused := !paused
     A_TrayMenu.ToggleCheck(UiText("暫停監聽", "Pause monitoring"))
-    A_IconTip := paused ? UiText("Claude Voice Plus 5.1.2  •  已暫停", "Claude Voice Plus 5.1.2  •  Paused") : UiText("Claude Voice Plus 5.1.2  •  監聽中", "Claude Voice Plus 5.1.2  •  Monitoring")
+    A_IconTip := paused ? UiText("Claude Voice Input Plus 5.2.0  •  已暫停", "Claude Voice Input Plus 5.2.0  •  Paused") : UiText("Claude Voice Input Plus 5.2.0  •  監聽中", "Claude Voice Input Plus 5.2.0  •  Monitoring")
     EndJob("pause")
     ShowStatus(false)
     StopFlip()
-    Notify("Claude Voice Plus 5.1.2",paused ? UiText("已暫停監聽。", "Monitoring paused.") : UiText("已恢復監聽。", "Monitoring resumed."),false)
+    Notify("Claude Voice Input Plus 5.2.0",paused ? UiText("已暫停監聽。", "Monitoring paused.") : UiText("已恢復監聽。", "Monitoring resumed."),false)
 }
 ClassicSettings() {
     global cfg,panel,job
@@ -83,12 +83,12 @@ ClassicSettings() {
         panel.Show()
         return
     }
-    panel := Gui(,UiText("Claude Voice Plus 5.1.2   /   偏好設定", "Claude Voice Plus 5.1.2   /   Settings"))
+    panel := Gui(,UiText("Claude Voice Input Plus 5.2.0   /   偏好設定", "Claude Voice Input Plus 5.2.0   /   Settings"))
     p := panel
     p.SetFont("s10",UiText("Microsoft JhengHei UI","Segoe UI"))
     p.BackColor := "F6F7F9"
-    p.SetFont("s14 Bold")
-    p.AddText("x20 y14 w239 h37","Claude Voice Plus")
+    p.SetFont("s12 Bold")
+    p.AddText("x20 y14 w239 h37","Claude Voice Input Plus")
     p.SetFont("s10 Norm")
     p.AddText("x259 y21 w81 h26 Right",UiText("介面語言","Language"))
     p.AddDropDownList("x350 y16 w134 Choose" cfg["Language"] " vLanguage",[UiText("自動 Auto","Auto"),"繁體中文","English"])
@@ -315,7 +315,7 @@ HideToast(*) {
     toast := 0
 }
 FocusTest() {
-    MsgBox(FocusReport(),UiText("Claude Voice Plus 5.1.2   /   目前的焦點", "Claude Voice Plus 5.1.2   /   Current focus"))
+    MsgBox(FocusReport(),UiText("Claude Voice Input Plus 5.2.0   /   目前的焦點", "Claude Voice Input Plus 5.2.0   /   Current focus"))
 }
 Health() {
     global uiState,webVersion
@@ -332,7 +332,7 @@ Health() {
         info .= "`n" cue ".wav　" (FileExist(AssetRoot() "\cue_" cue ".wav") ? UiText("存在", "Found") : UiText("遺失", "Missing"))
     info .= UiText("`n翻頁鐘字圖　", "`nCustom digits: ") (FileExist(AssetRoot() "\Digits.bmp") && FileExist(AssetRoot() "\DigitsHeavy.bmp") ? UiText("存在", "Found") : UiText("遺失", "Missing"))
     info .= UiText("`n診斷　", "`nDiagnostics: ") (logBroken ? UiText("寫檔異常", "Write error") : [UiText("關閉", "Off"),UiText("僅異常", "Errors only"),UiText("完整", "All events")][cfg["LogMode"]])
-    MsgBox(info,UiText("Claude Voice Plus 5.1.2   /   即時自檢", "Claude Voice Plus 5.1.2   /   Status"))
+    MsgBox(info,UiText("Claude Voice Input Plus 5.2.0   /   即時自檢", "Claude Voice Input Plus 5.2.0   /   Status"))
 }
 
 UseTraditional(mode) {

@@ -1,0 +1,23 @@
+﻿Claude Voice Input Plus | License scope / 授權範圍
+
+The MIT license in LICENSE applies only to original project code. No license to the following assets is granted under MIT. The scope is the same for standalone, embedded and generated copies.
+
+MIT 僅適用於專案自行撰寫的程式碼。下列素材不在 MIT 授權範圍，無論是獨立檔案、內嵌副本或由程式產生的版本。
+
+1. Audio / 音效
+   cue_start.wav, cue_end.wav
+   Synthesized to imitate the voice input cues on the Claude website.
+   模仿 Claude 網站語音輸入提示音，從零合成，未取樣原始錄音。
+
+2. Mascot / 小克圖像與動畫
+   ClaudeVoiceInputPlus.ico, Icons/Idle.ico, Icons/Jump*.ico
+   docs/tray.gif, docs/startup-*.gif
+   Pixel artwork and animation based on Claude’s mascot, including the depictions in screenshots, UI/Settings.html and the startup poses drawn by Smooth.ahk.
+   以 Claude 吉祥物為原型的像素圖與動畫，包含介面、截圖及啟動通知中以程式繪製的角色畫面。
+
+3. Third-party material / 第三方素材
+   Third-party screenshots, names, logos, trademarks and software remain subject to their respective rights and terms. See THIRD_PARTY.md.
+   第三方介面截圖、名稱、標誌、商標及軟體的權利與條款由各權利人保留，詳見 THIRD_PARTY.md。
+
+This independent project is not affiliated with or endorsed by Anthropic. All users and publishers must assess each intended use under applicable law and obtain permission where required. This notice is not permission from a rights holder.
+本專案與 Anthropic 無隸屬關係，亦未獲官方背書。所有使用者及發布者均應依適用法律自行評估用途，需要授權時應先取得許可。本聲明無法取代權利人的授權。

@@ -1,6 +1,6 @@
-﻿UserRoot() => EnvGet("LOCALAPPDATA") "\ClaudeVoicePlus"
-AssetRoot() => A_IsCompiled ? UserRoot() "\Assets\5.1.2" : A_ScriptDir
-LoginLink() => A_Startup "\Claude Voice Plus.lnk"
+﻿UserRoot() => EnvGet("LOCALAPPDATA") "\ClaudeVoiceInputPlus"
+AssetRoot() => A_IsCompiled ? UserRoot() "\Assets\5.2.0" : A_ScriptDir
+LoginLink() => A_Startup "\Claude Voice Input Plus.lnk"
 LoginLaunch() => A_Args.Length=1 && A_Args[1]="--login"
 PrepareApp() {
     root := UserRoot()
@@ -14,6 +14,8 @@ PrepareApp() {
     }
     config := root "\Settings.ini"
     legacy := A_ScriptDir "\Settings.ini"
+    if !FileExist(legacy)
+        legacy := EnvGet("LOCALAPPDATA") "\ClaudeVoicePlus\Settings.ini"
     if !FileExist(config) && FileExist(legacy) {
         FileCopy(legacy,config,0)
         IniWrite(0,config,"Options","AutoStart")
@@ -22,7 +24,7 @@ PrepareApp() {
 }
 LoginShortcut(enabled) {
     link := LoginLink()
-    label := "Claude Voice Plus | Windows login"
+    label := "Claude Voice Input Plus | Windows login"
     if FileExist(link) {
         FileGetShortcut(link,&oldTarget,&oldDir,&oldArgs,&oldDesc)
         if oldDesc!=label
@@ -37,7 +39,7 @@ LoginShortcut(enabled) {
     args := A_IsCompiled ? "--login" : '"' A_ScriptFullPath '" --login'
     if IsSet(oldTarget) && oldTarget=target && oldDir=A_ScriptDir && oldArgs=args
         return
-    ico := A_IsCompiled ? A_ScriptFullPath : A_ScriptDir "\ClaudeVoicePlus.ico"
+    ico := A_IsCompiled ? A_ScriptFullPath : A_ScriptDir "\ClaudeVoiceInputPlus.ico"
     FileCreateShortcut(target,link,A_ScriptDir,args,label,ico)
 }
 SyncLogin(requested,oldValue) {
@@ -47,7 +49,7 @@ SyncLogin(requested,oldValue) {
         LoginShortcut(requested)
         return true
     } catch {
-        MsgBox(UiText("無法更新登入捷徑。請檢查啟動資料夾權限或同名捷徑。","Could not update the login shortcut. Check Startup folder permissions and existing shortcuts."),"Claude Voice Plus")
+        MsgBox(UiText("無法更新登入捷徑。請檢查啟動資料夾權限或同名捷徑。","Could not update the login shortcut. Check Startup folder permissions and existing shortcuts."),"Claude Voice Input Plus")
         return false
     }
 }

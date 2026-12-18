@@ -153,7 +153,7 @@ ToastClick(wp,lp,msg,hwnd) {
     return 0
 }
 StartupNotice(*) {
-    Notify(UiText("Claude Voice Plus 5.1.2  已啟動","Claude Voice Plus 5.1.2 is ready"),UiText("雙擊系統匣的小克，開啟設定。","Double-click the tray icon for settings."),false,true)
+    Notify(UiText("Claude Voice Input Plus 5.2.0  已啟動","Claude Voice Input Plus 5.2.0 ready"),UiText("雙擊系統匣的小克，開啟設定。","Double-click the tray icon for settings."),false,true)
 }
 ; Eleven original 16 px poses, scaled on the pixel grid. The tray remains independent.
 HelloPose(img,s,i) {
@@ -199,7 +199,7 @@ Notify(title,body,warning:=true,hello:=false) {
         raw.Box(0,0,w,h,0,0x1D1A19)
         if hello
             HelloPose(raw,s,1)
-        ToastText(raw,title,Round((hello ? 83 : 18)*s),Round((hello ? 25 : 12)*s),Round((hello ? 284 : 346)*s),Round(26*s),Round(15*s),700,warning ? 0x65C5FF : 0xFFFFFF)
+        ToastText(raw,title,Round((hello ? 83 : 18)*s),Round((hello ? 25 : 12)*s),Round((hello ? 284 : 346)*s),Round(26*s),Round((hello ? 14 : 15)*s),700,warning ? 0x65C5FF : 0xFFFFFF)
         ToastText(raw,body,Round((hello ? 83 : 18)*s),Round((hello ? 55 : 43)*s),Round((hello ? 315 : 380)*s),Round((hello ? 44 : 56)*s),Round(14*s),400,0xF4F1F0)
         layer := SoftLayer(w,h)
         layer.Round(raw,18*s)
