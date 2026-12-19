@@ -1,15 +1,16 @@
 ﻿Header() {
     global cfg
-    return "Claude Voice Input Plus 5.2.0 | " A_OSVersion " | AHK " A_AhkVersion " | " A_PtrSize*8 " bit | DPI " A_ScreenDPI " | monitors " MonitorGetCount() " | trigger " cfg["Trigger"] " paste " cfg["PasteMode"] " wait " cfg["Wait"] " confirm " cfg["Confirm"] " log " cfg["LogMode"] "`r`n"
+    return "Claude Voice Input Plus 5.4.0 | " A_OSVersion " | AHK " A_AhkVersion " | " A_PtrSize*8 " bit | DPI " A_ScreenDPI " | monitors " MonitorGetCount() " | trigger " cfg["Trigger"] " paste " cfg["PasteMode"] " wait " cfg["Wait"] " confirm " cfg["Confirm"] " log " cfg["LogMode"] "`r`n"
 }
 Folder(name) => UserRoot() "\" name
 Daily() => Folder("Logs") "\CVIP-" SubStr(A_Now,1,8) ".txt"
 JournalFail() {
-    global logBroken
+    global logBroken,cfg
     if logBroken
         return
     logBroken := true
-    try Notify(UiText("E501   無法寫入診斷紀錄", "E501   Cannot write diagnostics"),UiText("請確認資料夾權限及磁碟空間。已暫停寫檔。", "Check folder permissions and free space. Logging paused."),true)
+    if cfg["ErrorAlert"]
+        try Notify(UiText("E501   無法寫入診斷紀錄", "E501   Cannot write diagnostics"),UiText("請確認資料夾權限及磁碟空間。已暫停寫檔。", "Check folder permissions and free space. Logging paused."),true)
 }
 InitJournal() {
     global cfg,logBroken,lastClean
@@ -96,7 +97,8 @@ Warn(code,msg,detail:="") {
             JournalFail()
         }
     }
-    Notify(code "   Claude Voice Input Plus",msg,true)
+    if cfg[RegExMatch(code,"^W30[14567]$") ? "PasteAlert" : "ErrorAlert"]
+        Notify(code "   Claude Voice Input Plus",msg,true)
 }
 FlushErrors(force:=false) {
     global pending,cfg,logBroken

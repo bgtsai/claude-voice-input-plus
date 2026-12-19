@@ -1,4 +1,4 @@
-﻿Claude Voice Input Plus | License scope / 授權範圍
+Claude Voice Input Plus | License scope / 授權範圍
 
 The MIT license in LICENSE applies only to original project code. No license to the following assets is granted under MIT. The scope is the same for standalone, embedded and generated copies.
 

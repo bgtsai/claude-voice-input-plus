@@ -153,7 +153,7 @@ ToastClick(wp,lp,msg,hwnd) {
     return 0
 }
 StartupNotice(*) {
-    Notify(UiText("Claude Voice Input Plus 5.2.0  已啟動","Claude Voice Input Plus 5.2.0 ready"),UiText("雙擊系統匣的小克，開啟設定。","Double-click the tray icon for settings."),false,true)
+    Notify(UiText("Claude Voice Input Plus 5.4.0  已啟動","Claude Voice Input Plus 5.4.0 ready"),UiText("雙擊系統匣的小克，開啟設定。","Double-click the tray icon for settings."),false,true)
 }
 ; Eleven original 16 px poses, scaled on the pixel grid. The tray remains independent.
 HelloPose(img,s,i) {

@@ -1,7 +1,7 @@
 ﻿;@Ahk2Exe-SetMainIcon ClaudeVoiceInputPlus.ico
 ;@Ahk2Exe-SetName Claude Voice Input Plus
 ;@Ahk2Exe-SetDescription Claude Voice Input Plus
-;@Ahk2Exe-SetVersion 5.2.0.0
+;@Ahk2Exe-SetVersion 5.4.0.0
 #Requires AutoHotkey v2.0.2
 #SingleInstance Force
 #Include Desktop.ahk
@@ -14,6 +14,10 @@
 #Include ClockFont.ahk
 #Include Smooth.ahk
 #Include Status.ahk
+#Include Focus.ahk
+#Include Glow.ahk
+#Include Support.ahk
+#Include Update.ahk
 SetWorkingDir(A_ScriptDir)
 SetTitleMatchMode(2)
 try cfgPath := PrepareApp()
@@ -21,7 +25,12 @@ catch as initFailure {
     MsgBox("Claude Voice Input Plus — 無法初始化資源 / Cannot initialize files." Chr(10) initFailure.Message Chr(10) UserRoot())
     ExitApp()
 }
-defaults := Map("AutoStart",0,"StartNotice",1,"Delay",0,"Language",1,"Trigger",1,"PasteMode",2,"Seconds",20,"Size",2,"Corner",1,"Clock",1,"Motion",1,"StartSound",1,"EndSound",1,"Wait",4,"Confirm",160,"LogMode",2,"Days",7,"ErrorDays",30,"Limit",50,"WarnTime",3,"Guard",0,"PosX",0,"PosY",0,"Theme",1,"Frame",2,"FrameColor",1,"Glass",1,"Opacity",85,"DigitMode",1,"Weight",2,"Fill",2,"Family","JetBrains Maple Mono")
+lastVoice := 0
+glowRun := 0
+updateReq := 0
+checkedLaunch := false
+checkAfter := 0
+defaults := Map("AutoCheck",1,"CheckRate",2,"ClearMode", 3, "PasteAlert", 1, "ErrorAlert", 1, "Glow", 1, "UnknownGlow", 0, "LightMode", 2, "Intensity", 75, "Spread", 36, "Speed", 60, "Period", 18, "Reverse", 0, "Breathe", 0, "AllScreens", 0, "Color0", 16725069, "Color1", 16725069, "Color2", 16725069, "Color3", 16725069, "Color4", 16755506, "Color5", 2460415, "Color6", 10114303, "Color7", 16728216, "Color8", 16750904, "Color9", 1564603,"AutoStart",0,"StartNotice",1,"Delay",0,"Language",1,"Trigger",1,"PasteMode",4,"Seconds",20,"Size",2,"Corner",1,"Clock",1,"Motion",1,"StartSound",1,"EndSound",1,"Wait",4,"Confirm",160,"LogMode",2,"Days",7,"ErrorDays",30,"Limit",50,"WarnTime",3,"Guard",0,"PosX",0,"PosY",0,"Theme",1,"Frame",2,"FrameColor",1,"Glass",1,"Opacity",85,"DigitMode",1,"Weight",2,"Fill",2,"Family","JetBrains Maple Mono")
 cfg := defaults.Clone()
 ui := 0
 try ui := ComObject("{FF48DBA4-60EF-4201-AA87-54103EEF594E}", "{30CBE57D-D9D0-452A-AB13-7AC5AC4825EE}")
@@ -69,14 +78,18 @@ OnMessage(0x201,ToastClick)
 OnMessage(0x201,BeginClockDrag)
 InitJournal()
 ShowStatus(false)
-SetGuard()
+if !(A_Args.Length=2 && A_Args[1]="--updated" && RegExMatch(A_Args[2],"^\d{14}-\d+-\d{6}$") && FileExist(UpdateFolder() "\" A_Args[2] "\approved"))
+    SetGuard()
 OnClipboardChange(ClipboardUpdate)
 SetTimer(Pulse,45)
 SetTimer(Maintain,1000)
 if cfg["AutoStart"] && !LoginLaunch() && FileExist(LoginLink())
     SyncLogin(1,1)
-if cfg["StartNotice"] && !logBroken && !latestError
-    StartupNotice()
+CleanUpdates()
+UpdateStartup()
+SetTimer(ScheduleUpdate,-15000)
+SetTimer(CheckPeriodic,60000)
+CheckPeriodic() => ScheduleUpdate()
 return
 
 ~*RCtrl::Arm("RCtrl")
@@ -98,7 +111,7 @@ Seq() => DllCall("User32\GetClipboardSequenceNumber","UInt")
 
 Arm(key) {
     global job,cfg,paused,previewAt,busyUntil,tailUntil
-    if paused || previewAt || NowMs()<busyUntil || (cfg["Trigger"]=1 && key!="RCtrl") || (cfg["Trigger"]=2 && key!="RShift")
+    if GlowPreview() || paused || previewAt || NowMs()<busyUntil || (cfg["Trigger"]=1 && key!="RCtrl") || (cfg["Trigger"]=2 && key!="RShift")
         return
     if job && job.phase!="wait" {
         job.repeats += 1
@@ -123,12 +136,16 @@ Arm(key) {
     }
     overlap := t<tailUntil
     j := {phase:"armed",id:A_Now "-" t,at:t,key:key,up:0,target:target,field:0,native:NativeFocus(),seq:Seq(),clip:0,clipAt:0,blocked:false,manual:false,overlap:overlap,attempted:false,start:0,stop:0,idle:0,repeats:0,notices:Map(),mic:0,prevMic:"",query:0,failed:0,marked:false,observedIdle:false}
+    j.original := j.seq
+    j.poll := j.lit := j.crossed := j.invalid := j.reselect := 0
+    j.state := 99, j.since := t
     job := j
     Trace("DOWN " key " hwnd=" target " focus=" j.native " overlap=" overlap)
-    if cfg["PasteMode"]!=1
-        j.field := CaptureFocus(target)
-    try Trace("TARGET " WinGetProcessName(target) " class=" (j.native ? WinGetClass(j.native) : "-"))
     CheckSensors(j)
+    j.field := CaptureFocus(target)
+    j.initial := FieldState(target,j.field)
+    j.reselect := j.initial<=0
+    try Trace("TARGET " WinGetProcessName(target) " class=" (j.native ? WinGetClass(j.native) : "-"))
 }
 KeyReleased(key) {
     global job
@@ -144,6 +161,8 @@ PointerChanged() {
         if under=toast.Hwnd
             return
     }
+    if job && job.phase!="wait"
+        job.reselect := true
     if job && !job.blocked {
         job.blocked := true
         Trace("POINTER changed")
@@ -158,8 +177,8 @@ ManualPaste() {
     }
 }
 ClipboardUpdate(*) {
-    global job,cfg
-    if !job || job.manual || cfg["PasteMode"]=1
+    global job,cfg,lastVoice
+    if !job || job.manual
         return
     Critical("On")
     j := job
@@ -174,6 +193,7 @@ ClipboardUpdate(*) {
     txt := DllCall("User32\IsClipboardFormatAvailable","UInt",13)
     Trace("CLIP seq=" n " owner=" owner " unicode=" txt)
     if j.clip && (owner!="Claude.exe" || !txt) {
+        j.invalid := true
         j.clip := 0
         j.blocked := true
         if j.phase!="armed"
@@ -182,6 +202,7 @@ ClipboardUpdate(*) {
     if txt && owner="Claude.exe" && j.phase!="armed" {
         if j.clip
             Trace("CLIP newer Claude sequence; debounce")
+        lastVoice := n
         j.clip := n
         j.clipAt := NowMs()
     }
@@ -241,7 +262,9 @@ Pulse() {
         return
     }
     f := NativeFocus()
-    if WinExist("A")!=j.target || f!=j.native {
+    if WinExist("A")!=j.target
+        j.crossed := true
+    if j.crossed || f!=j.native {
         if !j.blocked
             Trace("FOCUS change hwnd=" WinExist("A") " control=" f)
         j.blocked := true
@@ -256,7 +279,9 @@ Pulse() {
             Trace("RECORD start")
             MarkRun()
             ShowStatus(true)
+            ClearOld(j)
             PlayCue("start")
+            WatchField(j)
             if cfg["Clock"]
                 StartFlip(j.target)
         } else if t-j.at>2300 {
@@ -267,6 +292,8 @@ Pulse() {
         return
     }
     if j.phase="record" {
+        if !j.idle
+            WatchField(j)
         if j.failed && t-j.failed>1100 {
             Warn("E202",UiText("無法查詢音訊狀態，已停止計時。請確認 Claude。", "Audio unavailable. Timer stopped. Check Claude."))
             EndJob("audio lost")
@@ -278,6 +305,7 @@ Pulse() {
             Trace("RECORD end idle_ms=" (j.idle-j.at))
             ShowStatus(false)
             StopFlip()
+            StopGlow()
             PlayCue("end")
             tailUntil := t+cfg["Wait"]*1000
         } else if t-j.start>180000 {
@@ -325,13 +353,14 @@ PasteOnce(j) {
         return
     }
     ok := false
-    try ok := !j.blocked && SameField(j.target,j.field)
-    if !ok || ModifiersDown() || paused || !job || j.clip!=Seq() || WinExist("A")!=j.target || NativeFocus()!=j.native {
+    try ok := PasteAllowed(j)
+    Trace("DECISION allowed=" ok " cross=" j.crossed " modifiers=" ModifiersDown())
+    if !ok || ModifiersDown() || paused || !job || j.clip!=Seq() || WinExist("A")!=j.target || (cfg["PasteMode"]!=5 && NativeFocus()!=j.native) {
         Warn("W301",UiText("位置已改變或無法確認。請核對剪貼簿後手動貼上。", "Target changed or unknown. Check the clipboard and paste manually."))
         return
     }
     j.attempted := true
-    if j.clip!=Seq() || WinExist("A")!=j.target {
+    if j.clip!=Seq() || WinExist("A")!=j.target || ModifiersDown() || j.manual || ClipOwner()!="Claude.exe" || !DllCall("IsClipboardFormatAvailable","UInt",13) {
         Warn("W307",UiText("貼上前狀態改變，請確認文字。", "Target changed before paste. Check the text."))
         return
     }
@@ -361,6 +390,8 @@ EndJob(why) {
         ShowStatus(false)
     j := job
     job := 0
+    if j.phase!="wait"
+        try StopGlow(true)
     try StopFlip()
     if j.marked
         CloseRun(j)
@@ -372,6 +403,7 @@ Shutdown(*) {
     try CloseModern()
     try EndJob("shutdown")
     try FlushErrors(true)
+    try StopGlow(true)
     try StopFlip()
 }
 Fault(e,mode) {

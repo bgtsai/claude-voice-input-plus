@@ -1,4 +1,4 @@
-﻿Claude Voice Input Plus 5.2.0 | Windows 10/11 | AutoHotkey v2.0.2+ for source only
+﻿Claude Voice Input Plus 5.4.0 | Windows 10/11 | AutoHotkey v2.0.2+ for source only
 
 Code license and asset rights
 
@@ -63,3 +63,33 @@ W405 indicates an issue with the tray animation. Check the icon files and the di
 Diagnostics defaults to Errors only. Wait 10 seconds after a warning, then right-click the
 tray icon and locate the latest report. Logs contain status, app names and timing, not
 clipboard text or audio. Review reports before sharing. Turning logging off preserves existing reports.
+
+Paste and clipboard settings
+
+Smart is the default for a new configuration. It can pick up an input field selected during capture in the original window and try once on a stable target if editability is uncertain. Strict requires the original field to be confirmed. Force can send Ctrl+V even when no input field is identified. This can overwrite a selection or paste into the wrong field. A detected window change, a manual paste shortcut or overlapping results still cancels automatic paste. Avoid sensitive fields and terminals.
+
+Choose Notify only with paste notifications on for a manual reminder, or Off to disable automatic paste. Paste notifications, error notifications and logging under General are independent.
+
+Clipboard cleanup runs independently of paste mode. At confirmed capture start, the default clears plain text owned by Claude, including text you copied manually. Select Keep clipboard to disable clearing, Last dictation only for the previous tracked result in this session, or All plain text for any source. Mixed formats and content changed after key-down are preserved. The helper cannot restore cleared text.
+
+Focus alert
+
+A coral glow appears when a field is identified as unsuitable. Turn on Include unknown focus for uncertain cases. Choose Steady, Breathing, Single-color flow, Dual-color flow or Aurora. Change colors, intensity, width, timing and displays. Preview glow pauses monitoring until you stop the preview or leave the page. Reset colors or the whole page, then save.
+
+
+Help & support includes setup, diagnostics and reporting. Copy system info replaces your clipboard. About links to releases and licenses. Advanced lighting controls require the WebView2 interface.
+
+Updates and restart
+
+Open About in the WebView2 settings panel.
+
+- Check for updates compares the latest stable GitHub release with this app.
+- Download latest lets you choose where to save the Windows x64 ZIP. It checks the GitHub SHA-256 digest and leaves the installed app alone.
+- Update to latest shows the version and download size. Choose Update and restart the app to download, verify the signed manifest and package, and replace the EXE. Windows does not restart.
+
+
+Save your edits and finish dictation first. The updater needs the Windows x64 EXE, a writable app folder and Windows tar. Keep Publisher.sha256 with the EXE and only use a trusted distribution. If the key is missing, verify its fingerprint independently with the publisher before accepting. A signed update manifest is separate from Windows Authenticode. The EXE is unsigned.
+
+Configuration stays in %LOCALAPPDATA%\ClaudeVoiceInputPlus\Settings.ini. The helper backs it up, waits for the previous app to exit and checks for a startup acknowledgment. If startup fails, it attempts to restore the previous EXE and settings. If recovery fails, keep the backup paths shown in the error dialog. Only the EXE is replaced. For updated documentation, download the full ZIP.
+
+Under General, automatic checks default to daily. You can disable them or choose launch, daily or weekly checks. This sends a request to GitHub when idle. It never initiates installation, and does not send your clipboard or recordings. Source users should update manually.

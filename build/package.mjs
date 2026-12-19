@@ -14,9 +14,9 @@ const res=PE.NtExecutableResource.from(exe);
 const icon=RE.Data.IconFile.from(file('ClaudeVoiceInputPlus.ico'));
 RE.Resource.IconGroupEntry.replaceIconsForResource(res.entries,159,1033,icon.icons.map(x=>x.data));
 const vi=RE.Resource.VersionInfo.fromEntries(res.entries)[0];
-vi.setFileVersion(5,2,0,0,1033);vi.setProductVersion(5,2,0,0,1033);
+vi.setFileVersion(5,4,0,0,1033);vi.setProductVersion(5,4,0,0,1033);
 for(const lang of vi.getAllLanguagesForStringValues()){
- vi.setStringValues(lang,{FileDescription:'Claude Voice Input Plus',ProductName:'Claude Voice Input Plus',CompanyName:'Claude Voice Input Plus contributors',InternalName:'ClaudeVoiceInputPlus',OriginalFilename:'ClaudeVoiceInputPlus.exe',FileVersion:'5.2.0',ProductVersion:'5.2.0'});
+ vi.setStringValues(lang,{FileDescription:'Claude Voice Input Plus',ProductName:'Claude Voice Input Plus',CompanyName:'Claude Voice Input Plus contributors',InternalName:'ClaudeVoiceInputPlus',OriginalFilename:'ClaudeVoiceInputPlus.exe',FileVersion:'5.4.0',ProductVersion:'5.4.0'});
 }
 vi.outputToResourceEntries(res.entries);
 const rc=(id,bin)=>res.entries.push({type:10,id,lang:1033,codepage:0,bin:Uint8Array.from(bin).buffer});

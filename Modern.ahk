@@ -95,8 +95,13 @@ PanelFallback(reason,owner:=0) {
     Warn("W510",UiText("深色介面載入失敗，已切換傳統設定。Ctrl+Alt+F9 查看原因。","Classic settings opened. Press Ctrl+Alt+F9 for details."),uiState " WebView2=" webVersion)
 }
 CloseModern(*) {
-    global modern,previewAt
+    global modern,previewAt,updateReq
+    if updateReq && updateReq.transferred
+        return
     if modern {
+        CancelRelease()
+        if GlowPreview()
+            StopGlow(true)
         host := modern
         modern := 0
         if previewAt
@@ -161,7 +166,7 @@ class SettingsHost {
                 throw Error("Loader")
         }
         this.stage := "window"
-        this.win := Gui("-Caption +Border -DPIScale","Claude Voice Input Plus 5.2.0")
+        this.win := Gui("-Caption +Border -DPIScale","Claude Voice Input Plus 5.4.0")
         this.win.OnEvent("Escape",CloseModern)
         this.win.BackColor := "191A1D"
         this.win.OnEvent("Close",CloseModern)
@@ -285,7 +290,7 @@ class SettingsHost {
             ComCall(33,this.web,"WStr",str)
     }
     Dispatch(msg) {
-        global cfg,defaults,job,previewAt,uiState
+        global cfg,defaults,job,previewAt,uiState,updateReq
         if this.closed
             return
         try {
@@ -327,6 +332,15 @@ class SettingsHost {
             }
             if !this.ready
                 return
+            if msg="cancelupdate" {
+                if updateReq && !updateReq.transferred
+                    UpdateFinish(updateReq,"cancel")
+                return
+            }
+            if msg="acceptupdate" {
+                AcceptUpdate()
+                return
+            }
             if msg="close" {
                 CloseModern()
                 return
@@ -338,13 +352,19 @@ class SettingsHost {
                 }
                 return
             }
-            if msg="reset" {
+            if msg="glowstop" || msg="reset" {
+                if GlowPreview()
+                    StopGlow(true)
                 if previewAt
                     StopFlip()
                 return
             }
             if job {
                 this.Send("busy")
+                return
+            }
+            if SubStr(msg,1,5)="help:" {
+                SupportAction(SubStr(msg,6))
                 return
             }
             if msg="start" || msg="end" {
@@ -357,7 +377,7 @@ class SettingsHost {
             }
             rows := StrSplit(msg,Chr(10))
             cmd := rows.RemoveAt(1)
-            if cmd!="save" && cmd!="preview" && cmd!="overtime" && cmd!="position"
+            if cmd!="glow" && cmd!="save" && cmd!="preview" && cmd!="overtime" && cmd!="position"
                 return
             opt := Map(), limitsMap := Limits()
             for row in rows {
@@ -378,6 +398,10 @@ class SettingsHost {
             }
             if opt.Count!=cfg.Count
                 throw Error("Incomplete")
+            if cmd="glow" {
+                StartGlow(opt,this.win.Hwnd,true)
+                return
+            }
             if cmd="save" {
                 lines := "[Options]" Chr(13) Chr(10)
                 for k,v in opt
