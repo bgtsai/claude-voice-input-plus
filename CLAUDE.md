@@ -15,6 +15,7 @@ Windows x64 的 AutoHotkey v2 程式，輔助 Claude 桌面版的「隨處聽寫
 
 - 主程式 `ClaudeVoiceInputPlus.ahk`（#Include 其他 .ahk）。Sensors／Focus／Glow：偵測與邊緣提示；Flip／ClockFont：計時；Modern.ahk＋UI/Settings.html：WebView2 設定頁，Panel.ahk 是備援介面；Desktop.ahk：使用者目錄（`%LOCALAPPDATA%\ClaudeVoiceInputPlus`）；Journal.ahk：記錄；Update.ahk＋ReplaceApp.ahk：更新、啟動確認、失敗還原。
 - 內嵌資源改了要跑 `python3 build/refresh_assets.py`（重產 Assets.ahk）。
+- 顏色只寫在 `Theme.ahk`（AHK）與 Settings.html 的 `:root`／`CANVAS_COLORS`；`python3 build/check_design_tokens.py` 檢查。
 
 ## 版號
 
@@ -34,7 +35,7 @@ Windows x64 的 AutoHotkey v2 程式，輔助 Claude 桌面版的「隨處聽寫
 用量：舊串開場 26.2 萬、交接時約 51 萬（2026-12-22）。
 
 1. ~~整理設計系統文件~~：2026-12-22 完成，見 [docs/設計說明.md](docs/設計說明.md) 第 11 節，正本收在知識庫 03 號方案庫 C。
-2. **做之前先問**：下次改介面時，照設計說明第 11 節把寫死的顏色換成 token（含相近色合併、間距落在 4 的格線、重複規則合併、reduced-motion）（設定頁用 CSS 變數，AHK 在程式開頭寫常數表），加測試抓新的寫死色碼。要改程式，屆時另外問。
+2. 設計 token 改寫：2026-12-22 完成（版號未動，等使用者實測後決定是否發 5.4.1）。設定頁 `:root`／`CANVAS_COLORS`、AHK `Theme.ahk`、`build/check_design_tokens.py`（workflow 會跑）。合併了三組相近色、間距改到 4 的格線、加 reduced-motion。見設計說明第 11 節。**等使用者實測**：檢查模式 workflow 的 artifact 裡有 EXE。
 3. 小地方（沒改）：`Update.ahk` 下載功能找不到 ZIP 時改找 `-Code-MIT.zip`，現在的 Release 已沒有這種檔名；`Panel.ahk` 傳統設定有一行被註解掉的舊說明。
 4. 發布流程的「建草稿 → 上傳 → 公開」那段還沒實際跑過，第一次真正改版時注意看 workflow 記錄。
 

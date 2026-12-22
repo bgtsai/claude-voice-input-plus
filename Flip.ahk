@@ -87,13 +87,13 @@ class FlipClock {
             this.baseLayer := base
             corner := this.edit ? 0 : [1,2,4,3,0][opt["Corner"]]
             this.framePath := base.Shape(0,0,base.w,base.h,Round(21*scale),corner)
-            base.Paint(this.light ? 0xFFFFFFFF : 0xFF000000,[this.framePath])
+            base.Paint(this.light ? Theme.FrameLight : Theme.FrameDark,[this.framePath])
             base.Present(hwnd,this.x-pad,this.y-pad,this.alpha)
             if useBlur {
                 ok := 0
                 try {
                     ; Keep the blur inset so it cannot square off the alpha edge.
-                    this.blur.BackColor := opt["FrameColor"]=1 ? "000000" : "FFFFFF"
+                    this.blur.BackColor := opt["FrameColor"]=1 ? Theme.BlurDark : Theme.BlurLight
                     gap := Round(7*scale)
                     DllCall("SetLayeredWindowAttributes","Ptr",this.blur.Hwnd,"UInt",0,"UChar",1,"UInt",2)
                     this.blur.Show("NA x" (this.x-pad+gap) " y" (this.y-pad+gap) " w" (base.w-2*gap) " h" (base.h-2*gap))
@@ -145,8 +145,8 @@ class FlipClock {
             try {
                 Gfx("GdipCreateFromHDC","Ptr",tex.dc,"Ptr*",&gr)
                 Gfx("GdipSetSmoothingMode","Ptr",gr,"Int",4)
-                Gfx("GdipGraphicsClear","Ptr",gr,"UInt",this.light ? 0xFFFFFFFF : 0xFF000000)
-                Gfx("GdipCreatePen1","UInt",this.light ? 0xFFB2B2B6 : 0xFF505054,"Float",period/Sqrt(8),"Int",2,"Ptr*",&pen)
+                Gfx("GdipGraphicsClear","Ptr",gr,"UInt",this.light ? Theme.FrameLight : Theme.FrameDark)
+                Gfx("GdipCreatePen1","UInt",this.light ? Theme.StripeLight : Theme.StripeDark,"Float",period/Sqrt(8),"Int",2,"Ptr*",&pen)
                 x := -period
                 while x<tex.w+tex.h+period {
                     Gfx("GdipDrawLine","Ptr",gr,"Ptr",pen,"Float",x+period,"Float",-period,"Float",x-tex.h-period,"Float",tex.h+period)
@@ -197,7 +197,7 @@ class FlipClock {
         this.complete := p>=1
         m := this.main
         p := p*p*(3-2*p)
-        m.Box(0,0,752,352,0,0x0C0A0A)
+        m.Box(0,0,752,352,0,Theme.DigitCanvas)
         if n>=100 {
             this.Tile(0,this.from//100,n//100,p)
             this.Tile(256,Mod(this.from//10,10),Mod(n//10,10),p)
@@ -219,8 +219,8 @@ class FlipClock {
     Simple() {
         this.g.Destroy()
         this.g := Gui("-Caption +AlwaysOnTop +ToolWindow +E0x08000020 -DPIScale")
-        this.g.BackColor := "131313"
-        this.g.SetFont("s" Round(this.h*0.46*96/A_ScreenDPI) " Bold cFFFFFF","Arial")
+        this.g.BackColor := Theme.SimpleBg
+        this.g.SetFont("s" Round(this.h*0.46*96/A_ScreenDPI) " Bold c" Theme.SimpleText,"Arial")
         this.label := this.g.AddText("x0 y0 Center +0x200 w" this.w " h" this.h,"")
         this.g.Show("NA x" this.x " y" this.y " w" this.w " h" this.h)
         this.fallback := true

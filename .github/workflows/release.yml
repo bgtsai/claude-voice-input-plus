@@ -51,6 +51,7 @@ jobs:
         id: ver
         run: |
           python3 build/version.py check
+          python3 build/check_design_tokens.py
           VER=$(python3 build/version.py)
           LATEST=$(gh api "repos/$REPO/releases/latest" --jq .tag_name)
           LATEST=${LATEST#v}

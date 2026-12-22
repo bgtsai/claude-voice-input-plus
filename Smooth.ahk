@@ -104,9 +104,9 @@ class SoftLayer extends InkBoard {
     Cross(x,y,r) {
         br := pen := 0
         try {
-            Gfx("GdipCreateSolidFill","UInt",0xFF41444B,"Ptr*",&br)
+            Gfx("GdipCreateSolidFill","UInt",Theme.NotifyClose,"Ptr*",&br)
             Gfx("GdipFillEllipse","Ptr",this.gr,"Ptr",br,"Float",x-r,"Float",y-r,"Float",2*r,"Float",2*r)
-            Gfx("GdipCreatePen1","UInt",0xFFF7F8FA,"Float",r*0.125,"Int",2,"Ptr*",&pen)
+            Gfx("GdipCreatePen1","UInt",Theme.NotifyCloseMark,"Float",r*0.125,"Int",2,"Ptr*",&pen)
             Gfx("GdipSetPenStartCap","Ptr",pen,"Int",2)
             Gfx("GdipSetPenEndCap","Ptr",pen,"Int",2)
             d := r*0.29
@@ -160,8 +160,8 @@ HelloPose(img,s,i) {
     static poses := [[2,14,2,5,3],[4,14,1,5,2],[6,14,1,5,2],[4,14,2,4,3],[1,14,3,4,3],[0,12,2,3,3],[0,11,2,2,3],[0,12,2,3,3],[1,14,3,4,3],[5,14,1,5,2],[3,14,2,5,3]]
     v := poses[i], top := v[1], foot := v[2], depth := v[3]
     unit := Max(1,Round(3*s)), x := Round(43*s)-8*unit, y := Round(52*s)-8*unit
-    ink := 0x4778F4
-    img.Box(x,y,16*unit,16*unit,0,0x1D1A19)
+    ink := Theme.MascotInk
+    img.Box(x,y,16*unit,16*unit,0,Theme.NotifyBg)
     img.Box(x+2*unit,y+top*unit,12*unit,unit,0,ink)
     img.Box(x+unit,y+(top+1)*unit,14*unit,(foot-depth-top)*unit,0,ink)
     for col in [1,5,9,13]
@@ -169,7 +169,7 @@ HelloPose(img,s,i) {
     for col in [0,15]
         img.Box(x+col*unit,y+(top+v[4])*unit,unit,2*unit,0,ink)
     for col in [5,10]
-        img.Box(x+col*unit,y+(top+1+(top>=4))*unit,unit,v[5]*unit,0,0x1C1817)
+        img.Box(x+col*unit,y+(top+1+(top>=4))*unit,unit,v[5]*unit,0,Theme.MascotEye)
 }
 AnimateHello(*) {
     global toast,helloFrame
@@ -196,11 +196,11 @@ Notify(title,body,warning:=true,hello:=false) {
     try {
         s := A_ScreenDPI/96, w := Round(416*s), h := Round(104*s)
         raw := InkBoard(w,h)
-        raw.Box(0,0,w,h,0,0x1D1A19)
+        raw.Box(0,0,w,h,0,Theme.NotifyBg)
         if hello
             HelloPose(raw,s,1)
-        ToastText(raw,title,Round((hello ? 83 : 18)*s),Round((hello ? 25 : 12)*s),Round((hello ? 284 : 346)*s),Round(26*s),Round((hello ? 14 : 15)*s),700,warning ? 0x65C5FF : 0xFFFFFF)
-        ToastText(raw,body,Round((hello ? 83 : 18)*s),Round((hello ? 55 : 43)*s),Round((hello ? 315 : 380)*s),Round((hello ? 44 : 56)*s),Round(14*s),400,0xF4F1F0)
+        ToastText(raw,title,Round((hello ? 83 : 18)*s),Round((hello ? 25 : 12)*s),Round((hello ? 284 : 346)*s),Round(26*s),Round((hello ? 14 : 15)*s),700,warning ? Theme.NotifyWarn : Theme.NotifyTitle)
+        ToastText(raw,body,Round((hello ? 83 : 18)*s),Round((hello ? 55 : 43)*s),Round((hello ? 315 : 380)*s),Round((hello ? 44 : 56)*s),Round(14*s),400,Theme.NotifyText)
         layer := SoftLayer(w,h)
         layer.Round(raw,18*s)
         layer.Cross(390*s,25*s,14*s)

@@ -99,7 +99,7 @@ PaintDigits(img,boxes,baseline) {
     dc := img.dc, clip := Buffer(16,0)
     DllCall("gdi32\SetTextAlign","Ptr",dc,"UInt",24)
     DllCall("gdi32\SetBkMode","Ptr",dc,"Int",1)
-    for part,colors in [[0xF5F5F5,0x1E1C1C],[0xE5E3E3,0x363333],[0x1E1C1C,0xF5F5F5],[0x282626,0xE8E8E8]] {
+    for part,colors in Theme.DigitTiles {
         y := (part-1)*176
         img.Box(0,y,2400,176,0,colors[1])
         DllCall("gdi32\SetTextColor","Ptr",dc,"UInt",colors[2])

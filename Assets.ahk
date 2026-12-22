@@ -36,7 +36,7 @@ DeployAssets(dst) {
         FileInstall("Licenses\AutoHotkey.txt",dst "\Licenses\AutoHotkey.txt",1)
     if !FileExist(dst "\ReplaceApp.ahk") || FileGetSize(dst "\ReplaceApp.ahk")!=3518
         FileInstall("ReplaceApp.ahk",dst "\ReplaceApp.ahk",1)
-    if !FileExist(dst "\UI\Settings.html") || FileGetSize(dst "\UI\Settings.html")!=415011
+    if !FileExist(dst "\UI\Settings.html") || FileGetSize(dst "\UI\Settings.html")!=416717
         FileInstall("UI\Settings.html",dst "\UI\Settings.html",1)
     if !FileExist(dst "\UI\WebView2-LICENSE.txt") || FileGetSize(dst "\UI\WebView2-LICENSE.txt")!=1487
         FileInstall("UI\WebView2-LICENSE.txt",dst "\UI\WebView2-LICENSE.txt",1)

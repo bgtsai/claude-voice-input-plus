@@ -4,6 +4,7 @@
 ;@Ahk2Exe-SetVersion 5.4.0.0
 #Requires AutoHotkey v2.0.2
 #SingleInstance Force
+#Include Theme.ahk
 #Include Desktop.ahk
 #Include Assets.ahk
 #Include Sensors.ahk

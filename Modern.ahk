@@ -168,7 +168,7 @@ class SettingsHost {
         this.stage := "window"
         this.win := Gui("-Caption +Border -DPIScale","Claude Voice Input Plus 5.4.0")
         this.win.OnEvent("Escape",CloseModern)
-        this.win.BackColor := "191A1D"
+        this.win.BackColor := Theme.WebViewBg
         this.win.OnEvent("Close",CloseModern)
         MonitorGetWorkArea(MonitorGetPrimary(),&l,&t,&r,&b)
         scale := Min(A_ScreenDPI/96,(r-l-24)/880,(b-t-24)/700)
