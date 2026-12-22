@@ -21,6 +21,12 @@ Run `python build/synthesize.py` from the repository root to generate both PCM s
 
 在專案根目錄執行 `python build/synthesize.py`，即可從零合成收音開始及結束音效。程式不會讀取音訊檔案。封裝前執行 `python build/refresh_assets.py`。
 
+## Automated releases · 自動發布
+
+Since v5.4.0 releases are built and signed by `.github/workflows/release.yml` on GitHub Actions. The private key is the `RELEASE_SIGNING_KEY` repository secret (unencrypted PKCS#8 PEM of the same RSA-3072 key); `build/sign.mjs` produces the same bytes as Publisher.html and refuses any key whose fingerprint differs from `build/publisher.sha256`. Every push to main rebuilds everything and re-signs the latest release to prove the secret still works. To release: `python3 build/version.py set X.Y.Z`, add `release-notes/vX.Y.Z.md`, push to main.
+
+自 v5.4.0 之後改由 GitHub Actions 打包與簽署。私鑰只存在 repo 的 Actions Secret `RELEASE_SIGNING_KEY`。每次推送 main 都會完整重建，並用 Secret 重簽最新版、要求簽章逐位元組相同。發新版：執行 `python3 build/version.py set X.Y.Z`，新增 `release-notes/vX.Y.Z.md`，推送 main。Publisher.html 仍可在本機離線使用。
+
 ## Signed releases · 發布簽署
 
 Use a unique three-part version in the release tag, EXE version resource, app, asset directory, updater, UI and package names. Include ReplaceApp.ahk via refresh_assets.py. Build a standard, single-volume ZIP (deflate or stored) with ClaudeVoiceInputPlus.exe, SHA256SUMS.txt and ClaudeVoiceInputPlus-vX.Y.Z-README.html at the root. Use the exact filename ClaudeVoiceInputPlus-vX.Y.Z-Windows-x64.zip.

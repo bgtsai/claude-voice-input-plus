@@ -1,0 +1,140 @@
+# Build, sign and publish Claude Voice Input Plus.
+#
+# Every push to main (and every manual run) does the full pipeline up to signing:
+#   1. version check (build/version.py), official AutoHotkey v2.0.34 base (hash-checked in package.mjs)
+#   2. EXE, offline README.html, unsigned Windows ZIP
+#   3. key check: re-signs the latest published release with RELEASE_SIGNING_KEY and requires
+#      byte-identical update.json.sig, so a broken or wrong secret shows up on any push
+# Publishing happens only when Update.ahk AppVersion() is higher than the latest release
+# and release-notes/vX.Y.Z.md exists. A version that is already released is build-checked only.
+# The Claude cloud workspace cannot create tags or releases, so this workflow does it with
+# GITHUB_TOKEN; the private key exists only in the Actions secret and is never written to disk.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  AHK_URL: https://github.com/AutoHotkey/AutoHotkey/releases/download/v2.0.34/AutoHotkey_2.0.34.zip
+  RETENTION_DAYS: 7
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq pandoc
+          cd build && npm ci --ignore-scripts
+
+      - name: Version
+        id: ver
+        run: |
+          python3 build/version.py check
+          VER=$(python3 build/version.py)
+          LATEST=$(gh api "repos/$REPO/releases/latest" --jq .tag_name)
+          LATEST=${LATEST#v}
+          if gh api "repos/$REPO/releases/tags/v$VER" >/dev/null 2>&1; then
+            MODE=check
+          elif [ "$(printf '%s\n%s\n' "$LATEST" "$VER" | sort -V | tail -1)" = "$VER" ] && [ "$VER" != "$LATEST" ]; then
+            MODE=publish
+          else
+            echo "::error::Version $VER is lower than the latest release $LATEST"; exit 1
+          fi
+          echo "version=$VER latest=$LATEST mode=$MODE"
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          echo "latest=$LATEST" >> "$GITHUB_OUTPUT"
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+
+      - name: Build EXE, README and Windows ZIP
+        run: |
+          mkdir -p out/unsigned
+          curl -fsSL --retry 3 -o /tmp/ahk.zip "$AHK_URL"
+          unzip -q -o /tmp/ahk.zip AutoHotkey64.exe -d /tmp/ahk
+          node build/package.mjs /tmp/ahk/AutoHotkey64.exe out/ClaudeVoiceInputPlus.exe
+          python3 build/readme_html.py out/README.html
+          python3 build/windows_zip.py out/ClaudeVoiceInputPlus.exe out/README.html out/unsigned
+          sha256sum out/ClaudeVoiceInputPlus.exe out/unsigned/*.zip
+
+      - name: Signing key reproduces the latest release
+        env:
+          RELEASE_SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}
+          LATEST: ${{ steps.ver.outputs.latest }}
+        run: |
+          mkdir -p /tmp/latest && cd /tmp/latest
+          gh release download "v$LATEST" -R "$REPO" -p "ClaudeVoiceInputPlus-v$LATEST-Windows-x64.zip" -p update.json -p update.json.sig
+          node "$GITHUB_WORKSPACE/build/sign.mjs" check-release "ClaudeVoiceInputPlus-v$LATEST-Windows-x64.zip" update.json update.json.sig
+
+      - name: Compare with the released build (check mode)
+        if: steps.ver.outputs.mode == 'check'
+        env:
+          VER: ${{ steps.ver.outputs.version }}
+        run: |
+          # Informational: files match only when nothing that goes into them changed since the release.
+          mkdir -p /tmp/rel/x out/x
+          cd /tmp/rel
+          gh release download "v$VER" -R "$REPO" -p "ClaudeVoiceInputPlus-v$VER-Windows-x64.zip"
+          unzip -q -o "ClaudeVoiceInputPlus-v$VER-Windows-x64.zip" -d x
+          unzip -q -o "$GITHUB_WORKSPACE"/out/unsigned/*.zip -d "$GITHUB_WORKSPACE/out/x"
+          cd x
+          find . -type f ! -name Publisher.sha256 | sort | while read -r f; do
+            if cmp -s "$f" "$GITHUB_WORKSPACE/out/x/$f"; then echo "same     $f"; else echo "differs  $f"; fi
+          done
+
+      - name: Sign
+        if: steps.ver.outputs.mode == 'publish'
+        env:
+          RELEASE_SIGNING_KEY: ${{ secrets.RELEASE_SIGNING_KEY }}
+        run: node build/sign.mjs sign out/unsigned/*.zip out/signed
+
+      - name: Publish
+        if: steps.ver.outputs.mode == 'publish'
+        env:
+          VER: ${{ steps.ver.outputs.version }}
+        run: |
+          NOTES="release-notes/v$VER.md"
+          [ -s "$NOTES" ] || { echo "::error::$NOTES is missing"; exit 1; }
+          TAG="v$VER"
+          # Draft first, upload, download back and compare, then publish: a half-finished
+          # release never becomes "latest", which is what installed copies check.
+          gh release create "$TAG" -R "$REPO" --draft --target "$GITHUB_SHA" \
+            --title "Claude Voice Input Plus $TAG" --notes-file "$NOTES"
+          gh release upload "$TAG" -R "$REPO" out/signed/*
+          # Uploaded bytes must match what was signed (GitHub reports a sha256 digest per asset).
+          ID=$(gh api "repos/$REPO/releases?per_page=20" --jq ".[] | select(.draft and .tag_name == \"$TAG\") | .id")
+          [ -n "$ID" ] || { echo "::error::draft $TAG not found"; exit 1; }
+          for f in out/signed/*; do
+            want="sha256:$(sha256sum "$f" | cut -d' ' -f1)"
+            got=$(gh api "repos/$REPO/releases/$ID/assets" --jq ".[] | select(.name == \"$(basename "$f")\") | .digest")
+            [ "$want" = "$got" ] || { echo "::error::$(basename "$f") uploaded as $got, expected $want"; exit 1; }
+            echo "uploaded OK  $(basename "$f")"
+          done
+          gh release edit "$TAG" -R "$REPO" --draft=false --latest
+          echo "Published https://github.com/$REPO/releases/tag/$TAG"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-${{ steps.ver.outputs.version }}-${{ github.run_number }}
+          path: out/
+          retention-days: ${{ env.RETENTION_DAYS }}

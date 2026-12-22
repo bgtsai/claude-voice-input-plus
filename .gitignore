@@ -5,3 +5,4 @@ WebView2/
 node_modules/
 *.exe
 *.log
+out/
