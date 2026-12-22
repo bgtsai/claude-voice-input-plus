@@ -399,7 +399,8 @@ AcknowledgeUpdate(path) {
 ConfirmRestart(path,at) {
     if FileExist(path "\done") {
         SetGuard()
-        Notify("Claude Voice Input Plus " AppVersion(),UiText("更新完成，程式已重新啟動。","Update complete. The app has restarted."),false)
+        ; 跟啟動通知一樣帶小克動畫（第 4 個參數 hello）
+        Notify("Claude Voice Input Plus " AppVersion(),UiText("更新完成，程式已重新啟動。","Update complete. The app has restarted."),false,true)
         SetTimer(CleanUpdates,-6000)
     } else if NowMs()-at<35000
         SetTimer(ConfirmRestart.Bind(path,at),-500)
