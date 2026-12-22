@@ -399,7 +399,7 @@ AcknowledgeUpdate(path) {
 ConfirmRestart(path,at) {
     if FileExist(path "\done") {
         SetGuard()
-        ; 跟啟動通知一樣帶小克動畫（第 4 個參數 hello）
+        ; 帶小克動畫（第 4 個參數 hello）：更新後重啟等於重新啟動，跳動的小克是「程式已就定位」的訊號，要跟啟動通知一致（使用者定，2026-12-22）
         Notify("Claude Voice Input Plus " AppVersion(),UiText("更新完成，程式已重新啟動。","Update complete. The app has restarted."),false,true)
         SetTimer(CleanUpdates,-6000)
     } else if NowMs()-at<35000
