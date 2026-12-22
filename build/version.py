@@ -9,8 +9,8 @@ Update.ahk AppVersion() is the source of truth; build/package.mjs reads it from 
   python3 build/version.py check      fail if any listed file mentions another app version
   python3 build/version.py set X.Y.Z  replace the current version everywhere it is listed
 
-build/Test-Recovery.ps1 is deliberately not listed: its 5.4.0 is the update-protocol
-baseline of the test fixture, not the app version.
+build/Test-Recovery.ps1 is deliberately not listed: its 5.4.0 is only a token passed to
+ReplaceApp.ahk and echoed back by the fake EXE; it must match itself, not the app version.
 """
 import pathlib, re, sys
 

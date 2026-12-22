@@ -11,13 +11,15 @@ Windows x64 的 AutoHotkey v2 程式，輔助 Claude 桌面版的「隨處聽寫
 
 ## 結構
 
+完整設計（模組、收音狀態機、補貼判斷、設定、更新協定）見 [docs/設計說明.md](docs/設計說明.md)。
+
 - 主程式 `ClaudeVoiceInputPlus.ahk`（#Include 其他 .ahk）。Sensors／Focus／Glow：偵測與邊緣提示；Flip／ClockFont：計時；Modern.ahk＋UI/Settings.html：WebView2 設定頁，Panel.ahk 是備援介面；Desktop.ahk：使用者目錄（`%LOCALAPPDATA%\ClaudeVoiceInputPlus`）；Journal.ahk：記錄；Update.ahk＋ReplaceApp.ahk：更新、啟動確認、失敗還原。
 - 內嵌資源改了要跑 `python3 build/refresh_assets.py`（重產 Assets.ahk）。
 
 ## 版號
 
 - 唯一來源：`Update.ahk` 的 `AppVersion()`。`python3 build/version.py set X.Y.Z` 一次改完所有地方（托盤提示、視窗標題、Desktop.ahk 的資源目錄、README…），`check` 檢查一致。`build/package.mjs` 從 AppVersion() 讀版號。
-- `build/Test-Recovery.ps1` 裡的 5.4.0 是測試基底的更新協定版本，不要跟著改。
+- `build/Test-Recovery.ps1` 裡的 5.4.0 只是傳給 ReplaceApp、再由假 EXE 寫回的字串，兩邊一致即可，不必跟著改版。
 
 ## 發新版（全自動）
 
@@ -26,6 +28,13 @@ Windows x64 的 AutoHotkey v2 程式，輔助 Claude 桌面版的「隨處聽寫
 3. 推送 main。workflow 會：檢查版號 → 下載官方 AutoHotkey v2.0.34（雜湊核對）打包 EXE → 產生 README.html（pandoc）→ 組 Windows ZIP → 用 Secret 重簽最新已發布版並要求逐位元組相同 → 簽署 → 建草稿、上傳、核對 digest → 公開。
 - 版號沒有大於最新版時只做「檢查模式」（全部重建＋Secret 驗證，不發布）。每次推送都會驗 Secret。
 - 雲端工作環境不能建 tag／Release，只能靠這個 workflow。
+
+## 待辦（下一個對話串）
+
+1. **整理設計系統文件（不改程式，使用者已同意）**：照知識庫 03 號第 ㉔ 節，從現有程式整理 token 表（Settings.html 約 50 種寫死色碼、AHK 約 26 種，兩邊對照；圓角、間距、字級）、元件清單（設定頁 `.pill`／`.switch`／`.line`／`.note`／`.tools`／`.updateBox`，AHK 的 Notify 卡片、翻頁鐘外框、傳統設定視窗）、樣式指南。寫進 `docs/設計說明.md` 新的一節，並收進 03 號方案庫「C. Claude Voice Input Plus」。
+2. **做之前先問**：下次改介面時，把寫死的顏色換成 token（設定頁用 CSS 變數，AHK 在程式開頭寫常數表），加測試抓新的寫死色碼。要改程式，屆時另外問。
+3. 小地方（沒改）：`Update.ahk` 下載功能找不到 ZIP 時改找 `-Code-MIT.zip`，現在的 Release 已沒有這種檔名；`Panel.ahk` 傳統設定有一行被註解掉的舊說明。
+4. 發布流程的「建草稿 → 上傳 → 公開」那段還沒實際跑過，第一次真正改版時注意看 workflow 記錄。
 
 ## 做之前先問
 
