@@ -1,4 +1,4 @@
-﻿Claude Voice Input Plus 5.4.0 | Windows 10/11 | AutoHotkey v2.0.2+ for source only
+﻿Claude Voice Input Plus 5.4.1 | Windows 10/11 | AutoHotkey v2.0.2+ for source only
 
 Code license and asset rights
 

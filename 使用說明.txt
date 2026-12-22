@@ -1,4 +1,4 @@
-﻿Claude Voice Input Plus 5.4.0  |  Windows 10/11 · AutoHotkey v2.0.2 以上
+﻿Claude Voice Input Plus 5.4.1  |  Windows 10/11 · AutoHotkey v2.0.2 以上
 
 程式碼授權與素材權利
 

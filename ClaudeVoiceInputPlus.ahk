@@ -1,7 +1,7 @@
 ﻿;@Ahk2Exe-SetMainIcon ClaudeVoiceInputPlus.ico
 ;@Ahk2Exe-SetName Claude Voice Input Plus
 ;@Ahk2Exe-SetDescription Claude Voice Input Plus
-;@Ahk2Exe-SetVersion 5.4.0.0
+;@Ahk2Exe-SetVersion 5.4.1.0
 #Requires AutoHotkey v2.0.2
 #SingleInstance Force
 #Include Theme.ahk

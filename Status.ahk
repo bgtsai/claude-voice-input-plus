@@ -8,7 +8,7 @@
         streaming := active
         streamFrame := 0
         streamDemo := demo ? NowMs()+4000 : 0
-        A_IconTip := "Claude Voice Input Plus 5.4.0  •  " (demo ? UiText("預覽", "Preview") : (paused ? UiText("已暫停", "Paused") : (active ? UiText("Claude 擷取中", "Claude capturing audio") : UiText("監聽中", "Monitoring"))))
+        A_IconTip := "Claude Voice Input Plus 5.4.1  •  " (demo ? UiText("預覽", "Preview") : (paused ? UiText("已暫停", "Paused") : (active ? UiText("Claude 擷取中", "Claude capturing audio") : UiText("監聽中", "Monitoring"))))
         if active
             NextJump()
         else {

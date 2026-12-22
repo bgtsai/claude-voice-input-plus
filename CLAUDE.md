@@ -5,7 +5,7 @@ Windows x64 的 AutoHotkey v2 程式，輔助 Claude 桌面版的「隨處聽寫
 
 ## 目前狀態
 
-- 最新版 v5.4.0（2026-12-19）。
+- 最新版 v5.4.1（2026-12-22，設計 token 改寫；第一次由 workflow 簽署發布）。v5.4.0（2026-12-19）。
 - 發布已改成 GitHub Actions 全自動（`.github/workflows/release.yml`），簽署私鑰只在 Actions Secret `RELEASE_SIGNING_KEY`。
 - 2026-12-22 驗證：用 repo 原始碼重建的 EXE、README.html 與 v5.4.0 線上檔逐位元組相同；簽署格式（Publisher.sha256 附加、update.json）逐位元組相同；Secret 重簽 v5.4.0 的結果見首次 workflow run。
 
@@ -35,7 +35,7 @@ Windows x64 的 AutoHotkey v2 程式，輔助 Claude 桌面版的「隨處聽寫
 用量：舊串開場 26.2 萬、交接時約 51 萬（2026-12-22）。
 
 1. ~~整理設計系統文件~~：2026-12-22 完成，見 [docs/設計說明.md](docs/設計說明.md) 第 11 節，正本收在知識庫 03 號方案庫 C。
-2. 設計 token 改寫：2026-12-22 完成（版號未動，等使用者實測後決定是否發 5.4.1）。設定頁 `:root`／`CANVAS_COLORS`、AHK `Theme.ahk`、`build/check_design_tokens.py`（workflow 會跑）。合併了三組相近色、間距改到 4 的格線、加 reduced-motion。見設計說明第 11 節。**等使用者實測**：檢查模式 workflow 的 artifact 裡有 EXE。
+2. 設計 token 改寫：2026-12-22 完成，使用者實測無問題，發布為 v5.4.1。設定頁 `:root`／`CANVAS_COLORS`、AHK `Theme.ahk`、`build/check_design_tokens.py`（workflow 會跑）。合併了三組相近色、間距改到 4 的格線、加 reduced-motion。見設計說明第 11 節。**等使用者實測**：檢查模式 workflow 的 artifact 裡有 EXE。
 3. 小地方（沒改）：`Update.ahk` 下載功能找不到 ZIP 時改找 `-Code-MIT.zip`，現在的 Release 已沒有這種檔名；`Panel.ahk` 傳統設定有一行被註解掉的舊說明。
 4. 發布流程的「建草稿 → 上傳 → 公開」那段還沒實際跑過，第一次真正改版時注意看 workflow 記錄。
 

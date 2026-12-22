@@ -166,7 +166,7 @@ class SettingsHost {
                 throw Error("Loader")
         }
         this.stage := "window"
-        this.win := Gui("-Caption +Border -DPIScale","Claude Voice Input Plus 5.4.0")
+        this.win := Gui("-Caption +Border -DPIScale","Claude Voice Input Plus 5.4.1")
         this.win.OnEvent("Escape",CloseModern)
         this.win.BackColor := Theme.WebViewBg
         this.win.OnEvent("Close",CloseModern)
