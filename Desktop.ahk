@@ -1,5 +1,5 @@
 ﻿UserRoot() => EnvGet("LOCALAPPDATA") "\ClaudeVoiceInputPlus"
-AssetRoot() => A_IsCompiled ? UserRoot() "\Assets\5.4.1" : A_ScriptDir
+AssetRoot() => A_IsCompiled ? UserRoot() "\Assets\5.4.2" : A_ScriptDir
 LoginLink() => A_Startup "\Claude Voice Input Plus.lnk"
 LoginLaunch() => A_Args.Length=1 && A_Args[1]="--login"
 PrepareApp() {

@@ -9,7 +9,7 @@
     else if cmd="logs"
         Run('explorer.exe "' UserRoot() '"')
     else if cmd="copyinfo" {
-        A_Clipboard := "Claude Voice Input Plus 5.4.1 | Windows " A_OSVersion " | " (A_PtrSize*8) " bit | AutoHotkey " A_AhkVersion " | WebView2 " webVersion " | " (traditionalUI ? "zh-TW" : "en") " | DPI " A_ScreenDPI
+        A_Clipboard := "Claude Voice Input Plus 5.4.2 | Windows " A_OSVersion " | " (A_PtrSize*8) " bit | AutoHotkey " A_AhkVersion " | WebView2 " webVersion " | " (traditionalUI ? "zh-TW" : "en") " | DPI " A_ScreenDPI
         modern.Send("copied")
     } else if cmd="updates" || cmd="download" || cmd="install"
         QueryUpdate(cmd)

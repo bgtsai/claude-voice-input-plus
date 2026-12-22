@@ -1,6 +1,6 @@
 ﻿Header() {
     global cfg
-    return "Claude Voice Input Plus 5.4.1 | " A_OSVersion " | AHK " A_AhkVersion " | " A_PtrSize*8 " bit | DPI " A_ScreenDPI " | monitors " MonitorGetCount() " | trigger " cfg["Trigger"] " paste " cfg["PasteMode"] " wait " cfg["Wait"] " confirm " cfg["Confirm"] " log " cfg["LogMode"] "`r`n"
+    return "Claude Voice Input Plus 5.4.2 | " A_OSVersion " | AHK " A_AhkVersion " | " A_PtrSize*8 " bit | DPI " A_ScreenDPI " | monitors " MonitorGetCount() " | trigger " cfg["Trigger"] " paste " cfg["PasteMode"] " wait " cfg["Wait"] " confirm " cfg["Confirm"] " log " cfg["LogMode"] "`r`n"
 }
 Folder(name) => UserRoot() "\" name
 Daily() => Folder("Logs") "\CVIP-" SubStr(A_Now,1,8) ".txt"

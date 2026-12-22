@@ -3,7 +3,7 @@
 <p align="center"><img src="docs/tray.gif" width="80" height="80" alt="Animated tray icon"></p>
 <h1 align="center">Claude Voice Input Plus</h1>
 <p align="center">See when Claude is listening. Keep track of time. Paste a transcript when it lands on the clipboard.</p>
-<p align="center"><b>Windows x64　 ·　 v5.4.1　 ·　 Unofficial companion</b></p>
+<p align="center"><b>Windows x64　 ·　 v5.4.2　 ·　 Unofficial companion</b></p>
 
 <p align="center"><a href="https://github.com/bgtsai/claude-voice-input-plus/releases/latest"><b>Download for Windows x64</b></a></p>
 

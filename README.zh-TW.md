@@ -3,7 +3,7 @@
 <p align="center"><img src="docs/tray.gif" width="80" height="80" alt="系統匣的小克跳跳動畫"></p>
 <h1 align="center">Claude Voice Input Plus</h1>
 <p align="center">小克跳起來，就知道 Claude 正在收音。翻頁鐘提醒你說了多久，文字留在剪貼簿時還能幫你貼上。</p>
-<p align="center"><b>Windows 64 位元　 ·　 v5.4.1　 ·　 非官方語音輸入輔助工具</b></p>
+<p align="center"><b>Windows 64 位元　 ·　 v5.4.2　 ·　 非官方語音輸入輔助工具</b></p>
 
 <p align="center"><a href="https://github.com/bgtsai/claude-voice-input-plus/releases/latest"><b>下載 Windows 64 位元版</b></a></p>
 

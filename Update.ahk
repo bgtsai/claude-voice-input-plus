@@ -1,6 +1,6 @@
 ﻿; Release downloads are restricted to the project and exact versioned ZIP name.
 ReleaseRoot() => "https://github.com/bgtsai/claude-voice-input-plus/releases/download/"
-AppVersion() => "5.4.1"
+AppVersion() => "5.4.2"
 UpdateFolder() => UserRoot() "\Updates"
 ScheduleUpdate() {
     global cfg,job,modern,panel,updateReq,checkedLaunch,checkAfter,previewAt
